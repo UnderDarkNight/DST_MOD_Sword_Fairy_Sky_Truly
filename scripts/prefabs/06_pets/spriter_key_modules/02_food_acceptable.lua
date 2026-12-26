@@ -109,7 +109,7 @@ return function(inst)
     ---- 物品接受组件
         inst:ListenForEvent("sword_fairy_event.OnEntityReplicated.sword_fairy_com_acceptable",function(inst,replica_com)
             replica_com:SetSGAction("give")
-            replica_com:SetText("sword_fairy_spriter",STRINGS.ACTIONS.FEED)
+            replica_com:SetText("sword_fairy_spriter",STRINGS.ACTIONS.FEED.GENERIC)
             replica_com:SetTestFn(function(inst,item,doer,right_click)
                 if not right_click then
                     return false

@@ -47,7 +47,7 @@ nil,
 ----- text
     function sword_fairy_com_acceptable:SetText(index,str)
         self.str_index = string.upper(index)
-        self.str = str
+        self.str = tostring(str)
         STRINGS.ACTIONS.SWORD_FAIRY_COM_ACCEPTABLE_ACTION[self.str_index] = str
     end
     function sword_fairy_com_acceptable:GetTextIndex()
