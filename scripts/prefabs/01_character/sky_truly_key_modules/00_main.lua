@@ -33,6 +33,7 @@ return function(inst)
         "prefabs/01_character/sky_truly_key_modules/18_combat_hook",                            ---- combat 组件 hook
         "prefabs/01_character/sky_truly_key_modules/19_moisture",                               ---- 潮湿度 组件 hook
         "prefabs/01_character/sky_truly_key_modules/20_temperature",                            ---- 温度 组件 hook
+        "prefabs/01_character/sky_truly_key_modules/21_new_spawn_gift",                         ---- 新创建角色得到的礼物
     }
     
     for k, lua_addr in pairs(modules) do
