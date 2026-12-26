@@ -12,3 +12,6 @@ modimport("key_modules_for_sword_fairy_sky_truly/00_others/02_rpc_event_register
 
 modimport("key_modules_for_sword_fairy_sky_truly/00_others/03_replica_event.lua") 
 -- replica 加载event
+
+modimport("key_modules_for_sword_fairy_sky_truly/00_others/04_client_data_api.lua") 
+-- 客户端数据储存

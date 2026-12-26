@@ -27,74 +27,27 @@ local Badge = require "widgets/badge"
     local function Get_Data_File_Name()
         return "SWORD_FAIRY_SKY_TRULY_DATA.TEXT"
     end
-    local function Read_All_Json_Data()
-
-        local function Read_data_p()
-            local file = io.open(Get_Data_File_Name(), "r")
-            local text = file:read('*line')
-            file:close()
-            return text
-        end
-
-        local flag, ret = pcall(Read_data_p)
-
-        if flag == true then
-            local retTable = json.decode(ret)
-            return retTable
-        else
-            print("moonlightcoda_data ERROR :read cross archived data error : Read_All_Json_Data got nil")
-            print(ret)
-            return {}
-        end
-    end
-
-    local function Write_All_Json_Data(json_data)
-        local w_data = json.encode(json_data)
-        local file = io.open(Get_Data_File_Name(), "w")
-        file:write(w_data)
-        file:close()
-    end
-
-    local function Get_Cross_Archived_Data_By_userid(userid)
-        local crash_flag, all_data_table = pcall(Read_All_Json_Data)
-        if crash_flag then
-            local temp_json_data = all_data_table
-            return temp_json_data[userid] or {}
-        else
-            print("error : Read_All_Json_Data fn crash")
-            return {}
-        end
-    end
-
-    local function Set_Cross_Archived_Data_By_userid(userid, _table)
-
-        local temp_json_data = Read_All_Json_Data() or {}
-        -- temp_json_data[userid] = _table
-        temp_json_data[userid] = temp_json_data[userid] or {}
-        for index, value in pairs(_table) do
-            temp_json_data[userid][index] = value
-        end
-        temp_json_data = deepcopy(temp_json_data)
-        -- Write_All_Json_Data(temp_json_data)
-        pcall(Write_All_Json_Data, temp_json_data)
-    end
 
     local function read_xy_percent()
-        local data_table = {}
-        local crash_flag, temp_table = pcall(Get_Cross_Archived_Data_By_userid, ThePlayer.userid)
-        if crash_flag then
-            data_table = temp_table
-        end
+        -- local data_table = {}
+        -- local crash_flag, temp_table = pcall(Get_Cross_Archived_Data_By_userid, ThePlayer.userid)
+        -- if crash_flag then
+        --     data_table = temp_table
+        -- end
 
-        local x, y = data_table.x or 0.05, data_table.y or 0.93
-        return x, y
+        -- local x, y = data_table.x or 0.05, data_table.y or 0.93
+        -- return x, y
+        local data_table = SFST.FreeClientSideData:Get(Get_Data_File_Name(),"badges_location",{x=0.08,y=0.93})
+        if type(data_table) == "table" and data_table.x and data_table.y then
+            return data_table.x,data_table.y
+        end
     end
     local function save_xy_percent(x, y)
         local data_table = {
             x = x,
             y = y
         }
-        pcall(Set_Cross_Archived_Data_By_userid, ThePlayer.userid, data_table)
+        SFST.FreeClientSideData:Set(Get_Data_File_Name(),"badges_location",data_table)
     end
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ---- 安装数据更新event
